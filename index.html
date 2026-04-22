@@ -1010,15 +1010,15 @@
   <section id="stats">
     <div class="stats-grid">
       <div class="stat">
-        <span class="stat-number">840+</span>
-        <span class="stat-label">Clients Facebook</span>
+        <span class="stat-number" data-target="1000" data-suffix="+">0</span>
+        <span class="stat-label">Clients satisfaits</span>
       </div>
       <div class="stat">
-        <span class="stat-number">6+</span>
+        <span class="stat-number" data-target="6" data-suffix="+">0</span>
         <span class="stat-label">Types de véhicules</span>
       </div>
       <div class="stat">
-        <span class="stat-number">100%</span>
+        <span class="stat-number" data-target="100" data-suffix="%">0</span>
         <span class="stat-label">Honnête, garanti</span>
       </div>
     </div>
@@ -1407,13 +1407,35 @@
       .to('.hero-actions', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, '-=0.35')
       .to('.hero-visual',  { opacity: 1, duration: 0.9, ease: 'power2.out' }, '-=0.5');
 
-    // Stats
+    // Stats count-up
     gsap.utils.toArray('.stat').forEach((el, i) => {
+      const numEl = el.querySelector('.stat-number');
+      const target = parseInt(numEl.dataset.target);
+      const suffix = numEl.dataset.suffix;
+      const counter = { val: 0 };
+
       gsap.fromTo(el,
         { opacity: 0, y: 25 },
         { scrollTrigger: { trigger: el, start: 'top 90%' },
-          opacity: 1, y: 0, duration: 0.55, delay: i * 0.15, ease: 'power2.out' }
+          opacity: 1, y: 0, duration: 0.4, delay: i * 0.12, ease: 'power2.out' }
       );
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 90%',
+        once: true,
+        onEnter: () => {
+          gsap.to(counter, {
+            val: target,
+            duration: 1.6,
+            delay: i * 0.12,
+            ease: 'power2.out',
+            onUpdate: () => {
+              numEl.textContent = Math.round(counter.val) + suffix;
+            }
+          });
+        }
+      });
     });
 
     // Atelier strip
