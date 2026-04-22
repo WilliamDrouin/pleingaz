@@ -66,6 +66,15 @@
       font-size: 1.15rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .nav-logo img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
     }
     .nav-logo span { color: var(--orange); }
 
@@ -106,9 +115,9 @@
     /* ===== HERO ===== */
     #hero {
       min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr auto;
       padding: 6rem 1.5rem 3.5rem;
       position: relative;
       overflow: hidden;
@@ -128,7 +137,15 @@
       right: 0; top: 0; bottom: 0;
       width: 3px;
       background: linear-gradient(to bottom, transparent 0%, var(--orange) 40%, var(--orange) 60%, transparent 100%);
-      opacity: 0.25;
+      opacity: 0.2;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 1;
     }
 
     .hero-tag {
@@ -180,6 +197,11 @@
       transform: translateY(20px);
     }
 
+    /* Hero image — visible only on large screens */
+    .hero-visual {
+      display: none;
+    }
+
     .btn-primary {
       font-family: 'Barlow Condensed', sans-serif;
       font-size: 1rem;
@@ -211,8 +233,44 @@
     }
     .hero-phone:hover { color: var(--white); }
 
-    @media (min-width: 768px) { #hero { padding: 7rem 3rem 5rem; } }
-    @media (min-width: 1024px) { #hero { padding: 8rem 5rem 6rem; } }
+    @media (min-width: 1024px) {
+      #hero {
+        grid-template-columns: 1fr 420px;
+        grid-template-rows: 1fr;
+        align-items: end;
+        gap: 3rem;
+        padding: 8rem 5rem 6rem;
+      }
+      .hero-visual {
+        display: block;
+        position: relative;
+        align-self: center;
+        opacity: 0;
+      }
+      .hero-visual img {
+        width: 100%;
+        height: 520px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid var(--grey-dark);
+      }
+      .hero-visual-badge {
+        position: absolute;
+        bottom: -1rem;
+        left: -1rem;
+        background: var(--orange);
+        color: var(--black);
+        font-family: 'Anton', sans-serif;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 0.6rem 1rem;
+        border-radius: 3px;
+      }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      #hero { padding: 7rem 3rem 5rem; }
+    }
 
     /* ===== STATS ===== */
     #stats {
@@ -290,6 +348,55 @@
     @keyframes ticker {
       from { transform: translateX(0); }
       to   { transform: translateX(-50%); }
+    }
+
+    /* ===== ATELIER PHOTO STRIP ===== */
+    .atelier-strip {
+      position: relative;
+      height: 420px;
+      overflow: hidden;
+    }
+
+    .atelier-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      filter: brightness(0.45);
+    }
+
+    .atelier-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem 1.5rem;
+      background: linear-gradient(to top, rgba(13,13,13,0.85) 0%, transparent 60%);
+    }
+
+    .atelier-overlay .section-tag { margin-bottom: 0.75rem; }
+
+    .atelier-overlay h2 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      margin-bottom: 0.5rem;
+    }
+    .atelier-overlay h2 span { color: var(--orange); }
+
+    .atelier-overlay p {
+      color: var(--grey);
+      font-size: 1rem;
+      max-width: 440px;
+    }
+
+    @media (min-width: 768px) {
+      .atelier-strip { height: 520px; }
+      .atelier-overlay { padding: 3rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .atelier-strip { height: 600px; }
+      .atelier-overlay { padding: 4rem 5rem; }
     }
 
     /* ===== SECTION BASE ===== */
@@ -403,27 +510,40 @@
     .vehicle-card {
       background: var(--black-2);
       border: 1px solid var(--grey-dark);
-      padding: 1.75rem 1rem;
       border-radius: 4px;
-      text-align: center;
-      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
       opacity: 0;
       transform: scale(0.9);
     }
 
     .vehicle-card:hover {
       border-color: var(--orange);
-      background: rgba(255,91,30,0.05);
       transform: scale(1.03);
     }
 
-    .vehicle-emoji { font-size: 2.4rem; margin-bottom: 0.7rem; display: block; }
+    .vehicle-photo {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.75) saturate(0.8);
+      transition: filter 0.3s;
+    }
+    .vehicle-card:hover .vehicle-photo { filter: brightness(0.9) saturate(1); }
+
+    .vehicle-body {
+      padding: 1rem 1rem 1.25rem;
+      text-align: center;
+    }
+
+    .vehicle-emoji { font-size: 1.8rem; margin-bottom: 0.5rem; display: block; }
 
     .vehicle-name {
       font-family: 'Anton', sans-serif;
       font-size: 0.95rem;
       text-transform: uppercase;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
     }
 
     .vehicle-sub {
@@ -434,7 +554,8 @@
     }
 
     @media (min-width: 480px) { .vehicles-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 768px) { .vehicles-grid { grid-template-columns: repeat(6, 1fr); } }
+    @media (min-width: 768px) { .vehicles-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .vehicles-grid { grid-template-columns: repeat(6, 1fr); } }
 
     /* ===== APPROCHE ===== */
     #approche { background: var(--black); }
@@ -472,16 +593,8 @@
       width: 2rem;
     }
 
-    .approche-content h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .approche-content p {
-      color: var(--grey);
-      font-size: 0.93rem;
-      line-height: 1.7;
-    }
+    .approche-content h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .approche-content p { color: var(--grey); font-size: 0.93rem; line-height: 1.7; }
 
     .approche-quote {
       background: var(--black-2);
@@ -501,12 +614,7 @@
     }
     .approche-quote blockquote span { color: var(--orange); }
 
-    .approche-quote p {
-      color: var(--grey);
-      font-size: 0.92rem;
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
+    .approche-quote p { color: var(--grey); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.5rem; }
 
     .approche-cta {
       font-family: 'Barlow Condensed', sans-serif;
@@ -537,21 +645,8 @@
       transform: translateY(20px);
     }
 
-    #cta-banner h2 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      color: var(--black);
-      margin-bottom: 0.75rem;
-    }
-
-    #cta-banner p {
-      color: rgba(0,0,0,0.6);
-      margin-bottom: 2rem;
-      font-size: 1.05rem;
-      max-width: 440px;
-      margin-left: auto;
-      margin-right: auto;
-      line-height: 1.65;
-    }
+    #cta-banner h2 { font-size: clamp(2rem, 5vw, 3.5rem); color: var(--black); margin-bottom: 0.75rem; }
+    #cta-banner p { color: rgba(0,0,0,0.6); margin-bottom: 2rem; font-size: 1.05rem; max-width: 440px; margin-left: auto; margin-right: auto; line-height: 1.65; }
 
     .btn-dark {
       font-family: 'Barlow Condensed', sans-serif;
@@ -592,6 +687,21 @@
       transform: translateX(-25px);
     }
 
+    .garage-photo {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--grey-dark);
+    }
+    .garage-photo img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center 40%;
+      filter: brightness(0.85);
+      transition: filter 0.3s;
+    }
+    .garage-photo:hover img { filter: brightness(1); }
+
     .info-label {
       font-family: 'Barlow Condensed', sans-serif;
       font-size: 0.7rem;
@@ -605,12 +715,7 @@
     .info-value { font-size: 1.05rem; font-weight: 500; }
     .info-sub { font-size: 0.82rem; color: var(--grey); margin-top: 0.15rem; }
 
-    .regions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.6rem;
-    }
+    .regions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
 
     .region-tag {
       font-size: 0.78rem;
@@ -632,12 +737,7 @@
       transform: translateX(25px);
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.1rem;
-    }
-
+    .form-row { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
 
     .form-group label {
@@ -668,7 +768,12 @@
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus { border-color: var(--orange); }
-    .form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23aaaaaa' d='M6 8L0 0h12z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23aaaaaa' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
     .form-group select option { background: #1a1a1a; }
     .form-group textarea { resize: vertical; min-height: 130px; }
 
@@ -712,15 +817,19 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .footer-logo img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
     }
     .footer-logo span { color: var(--orange); }
 
-    .footer-brand p {
-      color: var(--grey);
-      font-size: 0.88rem;
-      line-height: 1.7;
-      max-width: 280px;
-    }
+    .footer-brand p { color: var(--grey); font-size: 0.88rem; line-height: 1.7; max-width: 280px; }
 
     .footer-col h4 {
       font-family: 'Barlow Condensed', sans-serif;
@@ -760,7 +869,10 @@
 
   <!-- NAV -->
   <nav id="navbar">
-    <div class="nav-logo">Plein <span>Gaz</span> Mécanique</div>
+    <div class="nav-logo">
+      <img src="images/logosource.jpg" alt="Logo Plein Gaz" />
+      Plein <span>Gaz</span> Mécanique
+    </div>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
       <li><a href="#vehicules">Véhicules</a></li>
@@ -774,12 +886,20 @@
   <section id="hero">
     <div class="hero-bg"></div>
     <div class="hero-stripe"></div>
-    <span class="hero-tag">Trois-Rivières, QC · Mécanique spécialisée</span>
-    <h1 class="hero-title">Tes machines<br>méritent <span class="accent">mieux.</span></h1>
-    <p class="hero-sub">VTT, motoneiges, motos, côte-à-côtes, tracteurs — on diagnostique, on répare, on met à point. Service fiable, honnête, pas d'extras inutiles. On te dit ce qu'il faut faire, pis on le fait comme du monde.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-primary">Prendre rendez-vous →</a>
-      <a href="tel:8733075848" class="hero-phone">📞 873-307-5848</a>
+
+    <div class="hero-content">
+      <span class="hero-tag">Trois-Rivières, QC · Mécanique spécialisée</span>
+      <h1 class="hero-title">Tes machines<br>méritent <span class="accent">mieux.</span></h1>
+      <p class="hero-sub">VTT, motoneiges, motos, côte-à-côtes, tracteurs — on diagnostique, on répare, on met à point. Service fiable, honnête, pas d'extras inutiles. On te dit ce qu'il faut faire, pis on le fait comme du monde.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Prendre rendez-vous →</a>
+        <a href="tel:8733075848" class="hero-phone">📞 873-307-5848</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="images/mecaniquerecreativeinfo.jpg" alt="Plein Gaz Mécanique — VTT, moto, motoneige" />
+      <div class="hero-visual-badge">VTT · Moto · Motoneige</div>
     </div>
   </section>
 
@@ -820,6 +940,16 @@
       <span class="ticker-item">Tracteur <span class="ticker-sep"></span></span>
       <span class="ticker-item">Scie à chaîne <span class="ticker-sep"></span></span>
       <span class="ticker-item">Petits moteurs <span class="ticker-sep"></span></span>
+    </div>
+  </div>
+
+  <!-- ATELIER PHOTO STRIP -->
+  <div class="atelier-strip">
+    <img src="images/entretien4roue.jpg" alt="L'atelier Plein Gaz — VTT et motoneiges en réparation" />
+    <div class="atelier-overlay">
+      <span class="section-tag">L'atelier</span>
+      <h2>On travaille<br><span>pour vrai.</span></h2>
+      <p>Des vraies machines, du vrai monde. Chaque jour dans l'atelier à 3720 boul. Thibeau.</p>
     </div>
   </div>
 
@@ -875,34 +1005,52 @@
     <p class="section-sub">On est pas juste un garage d'autos. On maîtrise les petits moteurs, les 2 temps, les 4 temps, les récréatifs pis les utilitaires.</p>
     <div class="vehicles-grid">
       <div class="vehicle-card">
-        <span class="vehicle-emoji">🏍️</span>
-        <div class="vehicle-name">Moto</div>
-        <div class="vehicle-sub">Route · Motocross</div>
+        <img class="vehicle-photo" src="images/mecaniquerecreativeinfo.jpg" alt="Moto" style="object-position: 55% center;" />
+        <div class="vehicle-body">
+          <span class="vehicle-emoji">🏍️</span>
+          <div class="vehicle-name">Moto</div>
+          <div class="vehicle-sub">Route · Motocross</div>
+        </div>
       </div>
       <div class="vehicle-card">
-        <span class="vehicle-emoji">🏔️</span>
-        <div class="vehicle-name">VTT</div>
-        <div class="vehicle-sub">Sport · Utilité · Sentier</div>
+        <img class="vehicle-photo" src="images/entretien4roue.jpg" alt="VTT" />
+        <div class="vehicle-body">
+          <span class="vehicle-emoji">🏔️</span>
+          <div class="vehicle-name">VTT</div>
+          <div class="vehicle-sub">Sport · Utilité · Sentier</div>
+        </div>
       </div>
       <div class="vehicle-card">
-        <span class="vehicle-emoji">❄️</span>
-        <div class="vehicle-name">Motoneige</div>
-        <div class="vehicle-sub">Sentier · Hors-piste</div>
+        <img class="vehicle-photo" src="images/entretien4roue.jpg" alt="Motoneige" style="object-position: 80% center;" />
+        <div class="vehicle-body">
+          <span class="vehicle-emoji">❄️</span>
+          <div class="vehicle-name">Motoneige</div>
+          <div class="vehicle-sub">Sentier · Hors-piste</div>
+        </div>
       </div>
       <div class="vehicle-card">
-        <span class="vehicle-emoji">🚙</span>
-        <div class="vehicle-name">Côte-à-côte</div>
-        <div class="vehicle-sub">SxS · UTV</div>
+        <img class="vehicle-photo" src="images/mecaniquerecreativeinfo.jpg" alt="Côte-à-côte" style="object-position: 85% center;" />
+        <div class="vehicle-body">
+          <span class="vehicle-emoji">🚙</span>
+          <div class="vehicle-name">Côte-à-côte</div>
+          <div class="vehicle-sub">SxS · UTV</div>
+        </div>
       </div>
       <div class="vehicle-card">
-        <span class="vehicle-emoji">🚜</span>
-        <div class="vehicle-name">Tracteur</div>
-        <div class="vehicle-sub">Jardin · Utilitaire</div>
+        <img class="vehicle-photo" src="images/tondeuseenaction.jpg" alt="Tracteur tondeuse" />
+        <div class="vehicle-body">
+          <span class="vehicle-emoji">🚜</span>
+          <div class="vehicle-name">Tracteur</div>
+          <div class="vehicle-sub">Jardin · Utilitaire</div>
+        </div>
       </div>
       <div class="vehicle-card">
-        <span class="vehicle-emoji">🪚</span>
-        <div class="vehicle-name">Petits moteurs</div>
-        <div class="vehicle-sub">Scie · Souffleur · Tondeuse</div>
+        <img class="vehicle-photo" src="images/coupebordure.jpg" alt="Petits moteurs" />
+        <div class="vehicle-body">
+          <span class="vehicle-emoji">🪚</span>
+          <div class="vehicle-name">Petits moteurs</div>
+          <div class="vehicle-sub">Scie · Souffleur · Tondeuse</div>
+        </div>
       </div>
     </div>
   </section>
@@ -967,6 +1115,9 @@
     <div class="contact-layout">
 
       <div class="contact-info">
+        <div class="garage-photo">
+          <img src="images/billboardlogo.jpg" alt="Plein Gaz Mécanique — 3720 boul. Thibeau, Trois-Rivières" />
+        </div>
         <div>
           <div class="info-label">Atelier</div>
           <div class="info-value">3720 boul. Thibeau</div>
@@ -1032,7 +1183,10 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="footer-logo">Plein <span>Gaz</span> Mécanique</div>
+        <div class="footer-logo">
+          <img src="images/logosource.jpg" alt="Logo" />
+          Plein <span>Gaz</span> Mécanique
+        </div>
         <p>Votre spécialiste en réparation et entretien de véhicules récréatifs et petits moteurs à Trois-Rivières. Service fiable, rapide, honnête.</p>
       </div>
       <div class="footer-col">
@@ -1071,7 +1225,8 @@
       .to('.hero-tag',     { opacity: 1, duration: 0.6, ease: 'power2.out' })
       .to('.hero-title',   { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, '-=0.25')
       .to('.hero-sub',     { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, '-=0.45')
-      .to('.hero-actions', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, '-=0.35');
+      .to('.hero-actions', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, '-=0.35')
+      .to('.hero-visual',  { opacity: 1, duration: 0.9, ease: 'power2.out' }, '-=0.5');
 
     // Stats
     gsap.utils.toArray('.stat').forEach((el, i) => {
@@ -1081,6 +1236,13 @@
           opacity: 1, y: 0, duration: 0.55, delay: i * 0.15, ease: 'power2.out' }
       );
     });
+
+    // Atelier strip
+    gsap.fromTo('.atelier-overlay',
+      { opacity: 0, y: 30 },
+      { scrollTrigger: { trigger: '.atelier-strip', start: 'top 80%' },
+        opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }
+    );
 
     // Service cards stagger
     gsap.utils.toArray('.service-card').forEach((el, i) => {
@@ -1099,8 +1261,8 @@
         scrollTrigger: { trigger: el, start: 'top 92%' },
         opacity: 1, scale: 1,
         duration: 0.5,
-        delay: i * 0.07,
-        ease: 'back.out(1.5)',
+        delay: i * 0.08,
+        ease: 'back.out(1.4)',
       });
     });
 
@@ -1115,19 +1277,16 @@
       });
     });
 
-    // Approche quote
     gsap.to('.approche-quote', {
       scrollTrigger: { trigger: '.approche-quote', start: 'top 85%' },
       opacity: 1, y: 0, duration: 0.75, ease: 'power2.out',
     });
 
-    // CTA banner
     gsap.to('#cta-banner', {
       scrollTrigger: { trigger: '#cta-banner', start: 'top 88%' },
       opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
     });
 
-    // Contact
     gsap.to('.contact-info', {
       scrollTrigger: { trigger: '.contact-info', start: 'top 88%' },
       opacity: 1, x: 0, duration: 0.7, ease: 'power2.out',
@@ -1142,15 +1301,11 @@
       start: 'top -60',
       onUpdate: self => {
         const nav = document.getElementById('navbar');
-        if (self.progress > 0) {
-          nav.style.padding = window.innerWidth >= 1024
-            ? '0.65rem 5rem' : window.innerWidth >= 768
-            ? '0.65rem 3rem' : '0.65rem 1.5rem';
-        } else {
-          nav.style.padding = window.innerWidth >= 1024
-            ? '1.1rem 5rem' : window.innerWidth >= 768
-            ? '1.1rem 3rem' : '1rem 1.5rem';
-        }
+        const w = window.innerWidth;
+        const compact = self.progress > 0;
+        nav.style.padding = compact
+          ? (w >= 1024 ? '0.6rem 5rem' : w >= 768 ? '0.6rem 3rem' : '0.6rem 1.5rem')
+          : (w >= 1024 ? '1.1rem 5rem' : w >= 768 ? '1.1rem 3rem' : '1rem 1.5rem');
       }
     });
 
