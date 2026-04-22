@@ -876,6 +876,51 @@
     @media (min-width: 560px) { .form-row { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1024px) { .contact-layout { grid-template-columns: 1fr 1.7fr; gap: 5rem; } }
 
+    /* ===== FACEBOOK LINK ===== */
+    .fb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+    .fb-link:hover { color: #1877f2; }
+    .fb-link svg { flex-shrink: 0; }
+
+    /* ===== TABS CONTACT ===== */
+    .contact-right {
+      opacity: 0;
+      transform: translateX(25px);
+      display: flex;
+      flex-direction: column;
+    }
+    .tab-bar {
+      display: flex;
+      border-bottom: 1px solid var(--grey-dark);
+      margin-bottom: 1.75rem;
+    }
+    .tab-btn {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--grey);
+      padding: 0.65rem 1.25rem;
+      cursor: pointer;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn.active { color: var(--orange); border-bottom-color: var(--orange); }
+    .tab-btn:hover:not(.active) { color: var(--white); }
+    .tab-panel { display: none; flex-direction: column; gap: 1.1rem; }
+    .tab-panel.active { display: flex; }
+
     /* ===== FOOTER ===== */
     footer {
       background: var(--black);
@@ -1281,8 +1326,11 @@
         </div>
         <div>
           <div class="info-label">Facebook</div>
-          <div class="info-value">Pleingazmécanique</div>
-          <div class="info-sub">840+ abonnés · Suis nos réalisations</div>
+          <a href="https://scontent.fyxk1-1.fna.fbcdn.net/v/t39.30808-6/595894949_122108004999098255_3678497622846246626_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=100&ccb=1-7&_nc_sid=7b2446&_nc_ohc=Wf2hhxHdBLkQ7kNvwFq0pnD&_nc_oc=AdozXYFs5CfYDGq4w5og7Pb3F9kEA7wo_24z8oHG8_WmJ2Cidifm-GnsxSqhdPBAIAvb5ApKkGJuygxg_fpgo0z9&_nc_zt=23&_nc_ht=scontent.fyxk1-1.fna&_nc_gid=1Wa-TTaMJmXRTlCf6IJl1g&_nc_ss=7b2a8&oh=00_Af2O0z64vkg8lluykx2hFxraYBMpyBvxYhkU_AdfE9j1rg&oe=69EF270A" target="_blank" rel="noopener noreferrer" class="fb-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Pleingazmécanique
+          </a>
+          <div class="info-sub">1000+ abonnés · Suis nos réalisations</div>
         </div>
         <div>
           <div class="info-label">On dessert</div>
@@ -1296,39 +1344,69 @@
         </div>
       </div>
 
-      <form class="contact-form" onsubmit="handleSubmit(event)">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="nom">Nom</label>
-            <input type="text" id="nom" name="nom" placeholder="Ton nom" required />
+      <div class="contact-right">
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab('soumission', this)">📋 Envoie ta soumission</button>
+          <button class="tab-btn" onclick="switchTab('cv', this)">💼 Envoie ton CV</button>
+        </div>
+
+        <!-- ONGLET SOUMISSION -->
+        <div id="panel-soumission" class="tab-panel active">
+          <form onsubmit="handleSubmit(event)" style="display:flex;flex-direction:column;gap:1.1rem;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nom">Nom</label>
+                <input type="text" id="nom" name="nom" placeholder="Ton nom" required />
+              </div>
+              <div class="form-group">
+                <label for="tel">Téléphone</label>
+                <input type="tel" id="tel" name="tel" placeholder="819-XXX-XXXX" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="vehicule">Type de véhicule</label>
+              <select id="vehicule" name="vehicule" required>
+                <option value="" disabled selected>Sélectionner...</option>
+                <option>Auto</option>
+                <option>Camion / VUS</option>
+                <option>VTT</option>
+                <option>Motoneige</option>
+                <option>Moto</option>
+                <option>Côte-à-côte / UTV</option>
+                <option>Tracteur</option>
+                <option>Petit moteur / Génératrice</option>
+                <option>Lavage d'auto</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="probleme">Ce qui cloche</label>
+              <textarea id="probleme" name="probleme" placeholder="Décris-nous le problème — symptômes, bruits, depuis quand..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Envoyer ma demande →</button>
+          </form>
+        </div>
+
+        <!-- ONGLET CV -->
+        <div id="panel-cv" class="tab-panel">
+          <p style="color:var(--grey);font-size:0.95rem;line-height:1.75;">Rejoins une équipe passionnée et en pleine croissance. On cherche du monde qui aime les machines autant que nous.</p>
+          <div class="cv-postes">
+            <div class="cv-poste">
+              <div class="cv-poste-title">🔧 Mécanicien</div>
+              <div class="cv-poste-sub">Temps plein ou partiel · VTT, motoneige, moto, auto</div>
+            </div>
+            <div class="cv-poste">
+              <div class="cv-poste-title">📋 Admin / Service</div>
+              <div class="cv-poste-sub">Temps partiel · Téléphone, rendez-vous, pièces</div>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="tel">Téléphone</label>
-            <input type="tel" id="tel" name="tel" placeholder="819-XXX-XXXX" required />
+          <div class="cv-image" style="margin-top:0.5rem;">
+            <img src="images/cvinfo.jpg" alt="Postes à combler — Plein Gaz Mécanique" />
           </div>
+          <a href="mailto:pleingazmecanique@outlook.com" class="btn-primary" style="align-self:flex-start;">Envoie ton CV →</a>
+          <p style="color:var(--grey);font-size:0.82rem;margin-top:-0.5rem;">pleingazmecanique@outlook.com</p>
         </div>
-        <div class="form-group">
-          <label for="vehicule">Type de véhicule</label>
-          <select id="vehicule" name="vehicule" required>
-            <option value="" disabled selected>Sélectionner...</option>
-            <option>Auto</option>
-            <option>Camion / VUS</option>
-            <option>VTT</option>
-            <option>Motoneige</option>
-            <option>Moto</option>
-            <option>Côte-à-côte / UTV</option>
-            <option>Tracteur</option>
-            <option>Petit moteur / Génératrice</option>
-            <option>Lavage d'auto</option>
-            <option>Autre</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="probleme">Ce qui cloche</label>
-          <textarea id="probleme" name="probleme" placeholder="Décris-nous le problème — symptômes, bruits, depuis quand..." required></textarea>
-        </div>
-        <button type="submit" class="form-submit">Envoyer ma demande →</button>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -1365,32 +1443,6 @@
       <p style="color:#333;">Conçu à Trois-Rivières</p>
     </div>
   </footer>
-
-  <!-- CV / EMBAUCHE -->
-  <section id="cv" style="background:var(--black-2);">
-    <div class="cv-layout">
-      <div class="cv-content">
-        <span class="section-tag">On engage</span>
-        <h2 class="section-title">Tu veux travailler<br><span style="color:var(--orange)">dans un garage<br>qui bouge?</span></h2>
-        <p class="section-sub" style="margin-top:1rem;">Rejoins une équipe passionnée, humaine et en pleine croissance. On cherche du monde qui aime les machines autant que nous.</p>
-        <div class="cv-postes">
-          <div class="cv-poste">
-            <div class="cv-poste-title">🔧 Mécanicien</div>
-            <div class="cv-poste-sub">Temps plein ou partiel · VTT, motoneige, moto, auto</div>
-          </div>
-          <div class="cv-poste">
-            <div class="cv-poste-title">📋 Admin / Service</div>
-            <div class="cv-poste-sub">Temps partiel · Téléphone, rendez-vous, pièces</div>
-          </div>
-        </div>
-        <a href="mailto:pleingazmecanique@outlook.com" class="btn-primary" style="margin-top:2rem;">Envoie ton CV →</a>
-        <p style="color:var(--grey);font-size:0.82rem;margin-top:0.75rem;">pleingazmecanique@outlook.com</p>
-      </div>
-      <div class="cv-image">
-        <img src="images/cvinfo.jpg" alt="Postes à combler — Plein Gaz Mécanique" />
-      </div>
-    </div>
-  </section>
 
   <!-- GSAP CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -1503,8 +1555,8 @@
       scrollTrigger: { trigger: '.contact-info', start: 'top 88%' },
       opacity: 1, x: 0, duration: 0.7, ease: 'power2.out',
     });
-    gsap.to('.contact-form', {
-      scrollTrigger: { trigger: '.contact-form', start: 'top 88%' },
+    gsap.to('.contact-right', {
+      scrollTrigger: { trigger: '.contact-right', start: 'top 88%' },
       opacity: 1, x: 0, duration: 0.7, delay: 0.15, ease: 'power2.out',
     });
 
@@ -1532,6 +1584,14 @@
           : (w >= 1024 ? '1.1rem 5rem' : w >= 768 ? '1.1rem 3rem' : '1rem 1.5rem');
       }
     });
+
+    // Tab switching
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + tab).classList.add('active');
+      btn.classList.add('active');
+    }
 
     // Form submit
     function handleSubmit(e) {
