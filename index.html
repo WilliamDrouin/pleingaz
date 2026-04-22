@@ -557,6 +557,66 @@
     @media (min-width: 768px) { .vehicles-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 1024px) { .vehicles-grid { grid-template-columns: repeat(6, 1fr); } }
 
+    /* ===== GALERIE RÉALISATIONS ===== */
+    #realisations { background: var(--black-2); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid var(--grey-dark);
+      opacity: 0;
+      transform: translateY(25px);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.45s ease, filter 0.3s;
+      filter: brightness(0.75);
+      display: block;
+    }
+
+    .gallery-item:hover img { transform: scale(1.05); filter: brightness(1); }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(13,13,13,0.92) 0%, transparent 100%);
+      padding: 1.75rem 1rem 0.9rem;
+    }
+
+    .gallery-caption strong {
+      font-family: 'Anton', sans-serif;
+      font-size: 1rem;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .gallery-caption span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--orange);
+      margin-top: 0.15rem;
+      display: block;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+      .gallery-item img { height: 280px; }
+    }
+
     /* ===== APPROCHE ===== */
     #approche { background: var(--black); }
 
@@ -998,6 +1058,43 @@
     </div>
   </section>
 
+  <!-- GALERIE RÉALISATIONS -->
+  <section id="realisations">
+    <span class="section-tag">Travaux récents</span>
+    <h2 class="section-title">On montre<br><span style="color:var(--orange)">l'ouvrage.</span></h2>
+    <p class="section-sub">Des vraies machines, du vrai travail. Voici quelques jobs qui sont passées par l'atelier.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="images/vttcoteacote.jpg" alt="Can-Am Commander devant l'atelier" />
+        <div class="gallery-caption">
+          <strong>Can-Am Commander</strong>
+          <span>Côte-à-côte · Entretien</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/motoneige.jpg" alt="Yamaha Phazer en atelier" />
+        <div class="gallery-caption">
+          <strong>Yamaha Phazer</strong>
+          <span>Motoneige · Réparation</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/remplacementrouehiverete.jpg" alt="Changement de pneus en atelier" />
+        <div class="gallery-caption">
+          <strong>Changement de pneus</strong>
+          <span>Hiver / Été · Installation</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/generatricereparation.jpg" alt="Génératrice Westinghouse réparée" />
+        <div class="gallery-caption">
+          <strong>Génératrice Westinghouse</strong>
+          <span>Petits moteurs · Réparation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- VÉHICULES -->
   <section id="vehicules">
     <span class="section-tag">Ce qu'on touche</span>
@@ -1021,7 +1118,7 @@
         </div>
       </div>
       <div class="vehicle-card">
-        <img class="vehicle-photo" src="images/entretien4roue.jpg" alt="Motoneige" style="object-position: 80% center;" />
+        <img class="vehicle-photo" src="images/motoneige.jpg" alt="Motoneige Yamaha Phazer" />
         <div class="vehicle-body">
           <span class="vehicle-emoji">❄️</span>
           <div class="vehicle-name">Motoneige</div>
@@ -1029,7 +1126,7 @@
         </div>
       </div>
       <div class="vehicle-card">
-        <img class="vehicle-photo" src="images/mecaniquerecreativeinfo.jpg" alt="Côte-à-côte" style="object-position: 85% center;" />
+        <img class="vehicle-photo" src="images/vttcoteacote.jpg" alt="Can-Am Commander côte-à-côte" />
         <div class="vehicle-body">
           <span class="vehicle-emoji">🚙</span>
           <div class="vehicle-name">Côte-à-côte</div>
@@ -1251,6 +1348,17 @@
         opacity: 1, y: 0,
         duration: 0.6,
         delay: (i % 3) * 0.12,
+        ease: 'power2.out',
+      });
+    });
+
+    // Gallery items
+    gsap.utils.toArray('.gallery-item').forEach((el, i) => {
+      gsap.to(el, {
+        scrollTrigger: { trigger: el, start: 'top 90%' },
+        opacity: 1, y: 0,
+        duration: 0.6,
+        delay: i * 0.1,
         ease: 'power2.out',
       });
     });
