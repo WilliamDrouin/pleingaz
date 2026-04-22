@@ -106,6 +106,11 @@
     }
     .nav-cta:hover { background: var(--orange); color: var(--black); }
 
+    .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .nav-cta-submit { display: none; background: var(--orange); color: var(--black); border-color: var(--orange); }
+    .nav-cta-submit:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
+    @media (min-width: 900px) { .nav-cta-submit { display: inline-flex; } }
+
     @media (min-width: 768px) {
       nav { padding: 1.1rem 3rem; }
       .nav-links { display: flex; }
@@ -249,10 +254,11 @@
       }
       .hero-visual img {
         width: 100%;
-        height: 520px;
-        object-fit: cover;
+        height: auto;
+        object-fit: contain;
         border-radius: 6px;
         border: 1px solid var(--grey-dark);
+        background: var(--black-2);
       }
       .hero-visual-badge {
         position: absolute;
@@ -552,6 +558,19 @@
       font-family: 'Barlow Condensed', sans-serif;
       letter-spacing: 0.05em;
     }
+
+    .vehicles-tagline {
+      margin-top: 2.5rem;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.5rem);
+      text-transform: uppercase;
+      color: var(--grey);
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 1.5rem 0 0;
+      border-top: 1px solid var(--grey-dark);
+    }
+    .vehicles-tagline span { color: var(--orange); }
 
     @media (min-width: 480px) { .vehicles-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 768px) { .vehicles-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -916,6 +935,27 @@
     }
     .footer-bottom p { color: var(--grey); font-size: 0.78rem; }
 
+    /* ===== CV ===== */
+    .cv-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .cv-postes { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .cv-poste {
+      background: var(--black-3);
+      border: 1px solid var(--grey-dark);
+      border-left: 3px solid var(--orange);
+      padding: 1rem 1.25rem;
+      border-radius: 0 4px 4px 0;
+    }
+    .cv-poste-title { font-family: 'Anton', sans-serif; font-size: 1.05rem; text-transform: uppercase; margin-bottom: 0.25rem; }
+    .cv-poste-sub { font-size: 0.85rem; color: var(--grey); font-family: 'Barlow Condensed', sans-serif; font-weight: 500; }
+    .cv-image { border-radius: 4px; overflow: hidden; border: 1px solid var(--grey-dark); }
+    .cv-image img { width: 100%; display: block; }
+    @media (min-width: 1024px) { .cv-layout { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+
     @media (min-width: 600px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 768px) {
       footer { padding: 4.5rem 3rem 2rem; }
@@ -939,7 +979,10 @@
       <li><a href="#approche">Pourquoi nous</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="tel:8733075848" class="nav-cta">📞 873-307-5848</a>
+    <div class="nav-actions">
+      <a href="tel:8733075848" class="nav-cta">📞 873-307-5848</a>
+      <a href="#contact" class="nav-cta nav-cta-submit">Envoie ta soumission</a>
+    </div>
   </nav>
 
   <!-- HERO -->
@@ -1158,6 +1201,9 @@
         </div>
       </div>
     </div>
+    <div class="vehicles-tagline">
+      En gros — <span>amène-nous n'importe quoi, on le repart!</span>
+    </div>
   </section>
 
   <!-- APPROCHE -->
@@ -1320,6 +1366,32 @@
     </div>
   </footer>
 
+  <!-- CV / EMBAUCHE -->
+  <section id="cv" style="background:var(--black-2);">
+    <div class="cv-layout">
+      <div class="cv-content">
+        <span class="section-tag">On engage</span>
+        <h2 class="section-title">Tu veux travailler<br><span style="color:var(--orange)">dans un garage<br>qui bouge?</span></h2>
+        <p class="section-sub" style="margin-top:1rem;">Rejoins une équipe passionnée, humaine et en pleine croissance. On cherche du monde qui aime les machines autant que nous.</p>
+        <div class="cv-postes">
+          <div class="cv-poste">
+            <div class="cv-poste-title">🔧 Mécanicien</div>
+            <div class="cv-poste-sub">Temps plein ou partiel · VTT, motoneige, moto, auto</div>
+          </div>
+          <div class="cv-poste">
+            <div class="cv-poste-title">📋 Admin / Service</div>
+            <div class="cv-poste-sub">Temps partiel · Téléphone, rendez-vous, pièces</div>
+          </div>
+        </div>
+        <a href="mailto:pleingazmecanique@outlook.com" class="btn-primary" style="margin-top:2rem;">Envoie ton CV →</a>
+        <p style="color:var(--grey);font-size:0.82rem;margin-top:0.75rem;">pleingazmecanique@outlook.com</p>
+      </div>
+      <div class="cv-image">
+        <img src="images/cvinfo.jpg" alt="Postes à combler — Plein Gaz Mécanique" />
+      </div>
+    </div>
+  </section>
+
   <!-- GSAP CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -1413,6 +1485,18 @@
       scrollTrigger: { trigger: '.contact-form', start: 'top 88%' },
       opacity: 1, x: 0, duration: 0.7, delay: 0.15, ease: 'power2.out',
     });
+
+    // CV section
+    gsap.fromTo('.cv-content',
+      { opacity: 0, x: -25 },
+      { scrollTrigger: { trigger: '.cv-layout', start: 'top 85%' },
+        opacity: 1, x: 0, duration: 0.7, ease: 'power2.out' }
+    );
+    gsap.fromTo('.cv-image',
+      { opacity: 0, x: 25 },
+      { scrollTrigger: { trigger: '.cv-layout', start: 'top 85%' },
+        opacity: 1, x: 0, duration: 0.7, delay: 0.15, ease: 'power2.out' }
+    );
 
     // Nav compact on scroll
     ScrollTrigger.create({
