@@ -107,9 +107,14 @@
     .nav-cta:hover { background: var(--orange); color: var(--black); }
 
     .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
-    .nav-cta-submit { display: none; background: var(--orange); color: var(--black); border-color: var(--orange); }
+    .nav-cta-submit { display: inline-flex; background: var(--orange); color: var(--black); border-color: var(--orange); }
     .nav-cta-submit:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
-    @media (min-width: 900px) { .nav-cta-submit { display: inline-flex; } }
+    .nav-cta-submit .short { display: inline; }
+    .nav-cta-submit .long  { display: none; }
+    @media (min-width: 900px) {
+      .nav-cta-submit .short { display: none; }
+      .nav-cta-submit .long  { display: inline; }
+    }
 
     @media (min-width: 768px) {
       nav { padding: 1.1rem 3rem; }
@@ -1026,7 +1031,7 @@
     </ul>
     <div class="nav-actions">
       <a href="tel:8733075848" class="nav-cta">📞 873-307-5848</a>
-      <a href="#contact" class="nav-cta nav-cta-submit">Envoie ta soumission</a>
+      <a href="#contact" class="nav-cta nav-cta-submit"><span class="short">Soumission →</span><span class="long">Envoie ta soumission</span></a>
     </div>
   </nav>
 
@@ -1412,6 +1417,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
   <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
     gsap.registerPlugin(ScrollTrigger);
 
     // Hero entrance
